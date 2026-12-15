@@ -1,0 +1,10 @@
+{
+  "environments": [
+    "arduino_uno",
+    "arduino_uno_sh1106"
+  ],
+  "origin": "0fb60831df176d2e57f39c3e7c7279b5a497ba0c",
+  "files": {
+    "src/uno.cpp": "fe9bcc19f87cfc1ffa867cb0d6c9312fbe641a0e"
+  }
+}

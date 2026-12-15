@@ -1,0 +1,17 @@
+{
+  "environments": [
+    "crowpanel",
+    "crowpanel_touch",
+    "crowpanel_i2c"
+  ],
+  "origin": "0fb60831df176d2e57f39c3e7c7279b5a497ba0c",
+  "files": {
+    "src/crowpanel.cpp": "2498f3523bcb4a1a031564ab8e82f3197db536d3",
+    "src/crowpanel_main.cpp": "b3695f6b89b0ca9b9bb3d5a0031334a8c6b24da0",
+    "src/crowpanel_atum_unit.cpp": "5845665fc1a98eab932fcccc3ebb0305eca3f6a5",
+    "src/crowpanel_i2c.cpp": "83a76804c904e3d627ba5b3c7539d8a89e106da4",
+    "include/crowpanel.h": "0560abf42775238f921af35810af8bbad1afaae1",
+    "include/crowpanel_touch.h": "c0a00c1b89409cff41d86e52dd2ab166a4997681",
+    "scripts/crowpanel_raith.py": "cccffc41e0657ec8f75c730ca1c022101a559ee7"
+  }
+}
