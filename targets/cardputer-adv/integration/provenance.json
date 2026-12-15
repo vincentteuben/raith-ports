@@ -1,0 +1,7 @@
+{
+  "source": "https://github.com/vincentteuben/Demo",
+  "revision": "459c9fabc9bf0221f3f61367e2a2a23c059c7b6b",
+  "path": "scripts/cardputer_raith.py",
+  "blob": "8ccc9de3ab34808e1dd3074d61b549c0a7d5b38f",
+  "compatibility": "Preserves existing PocketOS/Demo ATUM and RAITH kernel pins, BOOT v2 ABI and generated image. Not a new boot format."
+}

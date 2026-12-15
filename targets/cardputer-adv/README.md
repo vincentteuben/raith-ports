@@ -6,3 +6,13 @@ ATUM-Ports Cardputer adapter pinned by the original build script. Physical accep
 Build from this directory: `sh build.sh`. Requires Python 3, Git and PlatformIO Core. The shared harness prepares a dedicated pinned upstream checkout and overlays the port's own sources. No automatic upload.
 
 New port compile acceptance and physical acceptance are pending; see upstream evidence at its original revision.
+
+## PocketOS integration compatibility
+
+The existing Demo image builder is preserved byte-for-byte in
+integration/pocketos_image.py, with its source revision and blob recorded in
+integration/provenance.json. It runs in a PlatformIO environment with the
+existing .pio/demo-deps layout. It retains the original ATUM-Ports and RAITH
+kernel pins and BOOT v2 format; do not silently substitute the newer reference
+boot ABI. The standalone port has a separate overlay builder. Downstream
+PocketOS CI is required to qualify the integration path.
