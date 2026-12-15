@@ -1,0 +1,9 @@
+{
+  "environments": [
+    "arduino"
+  ],
+  "origin": "0fb60831df176d2e57f39c3e7c7279b5a497ba0c",
+  "files": {
+    "src/arduino.cpp": "e19b37d627766eb0d7d045b0f1b14db6bedb6266"
+  }
+}

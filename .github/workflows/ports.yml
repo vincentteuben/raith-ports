@@ -1,0 +1,39 @@
+name: RAITH Ports qualification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_port.py --verify
+  compile:
+    needs: provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: tab5
+            env: esp32
+          - target: cardputer-adv
+            env: cardputer_adv
+          - target: crowpanel
+            env: crowpanel
+          - target: atmega328p
+            env: arduino_uno
+          - target: arduino-due
+            env: arduino
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio
+      - run: python3 tools/build_port.py ${{ matrix.target }} ${{ matrix.env }}

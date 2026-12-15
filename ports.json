@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "upstream": "https://github.com/vincentteuben/raith.git",
+  "revision": "0fb60831df176d2e57f39c3e7c7279b5a497ba0c",
+  "contracts": "dfc745064b8c35850cfd7b109e4a51248aeea5d0",
+  "reference_targets": [
+    "null",
+    "ubuntu",
+    "windows",
+    "ipad",
+    "llm"
+  ],
+  "ports": [
+    "tab5",
+    "cardputer-adv",
+    "crowpanel",
+    "atmega328p",
+    "arduino-due"
+  ]
+}
