@@ -30,6 +30,12 @@ jobs:
             env: arduino_uno
           - target: arduino-due
             env: arduino
+          - target: atmega328p
+            env: arduino_uno_sh1106
+          - target: crowpanel
+            env: crowpanel_touch
+          - target: crowpanel
+            env: crowpanel_i2c
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,3 +43,15 @@ jobs:
           python-version: '3.12'
       - run: pip install platformio
       - run: python3 tools/build_port.py ${{ matrix.target }} ${{ matrix.env }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raith-port-${{ matrix.target }}-${{ matrix.env }}
+          path: |
+            targets/${{ matrix.target }}/.build/raith-*/.pio/build/${{ matrix.env }}/firmware.bin
+            targets/${{ matrix.target }}/.build/raith-*/.pio/build/${{ matrix.env }}/firmware.hex
+            targets/${{ matrix.target }}/.build/raith-*/.pio/build/${{ matrix.env }}/bootloader.bin
+            targets/${{ matrix.target }}/.build/raith-*/.pio/build/${{ matrix.env }}/partitions.bin
+            targets/${{ matrix.target }}/.build/raith-*/.pio/build/${{ matrix.env }}/raith.img
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

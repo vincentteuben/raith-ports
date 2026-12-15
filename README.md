@@ -6,11 +6,11 @@ ATUM and RAITH share reference targets: NULL, Ubuntu, Windows, iPad/WASM and LLM
 
 | Target | Source | Port compile | Physical |
 | --- | --- | --- | --- |
-| [TAB5](targets/tab5) | imported | pending | see target record |
-| [Cardputer ADV](targets/cardputer-adv) | imported | pending | see target record |
-| [CrowPanel](targets/crowpanel) | imported | pending | see target record |
-| [ATmega328P](targets/atmega328p) | imported | pending | see target record |
-| [Arduino Due](targets/arduino-due) | imported | pending | see target record |
+| [TAB5](targets/tab5) | imported | baseline PASS | see target record |
+| [Cardputer ADV](targets/cardputer-adv) | imported | baseline PASS | see target record |
+| [CrowPanel](targets/crowpanel) | imported | baseline PASS | see target record |
+| [ATmega328P](targets/atmega328p) | imported | baseline PASS | see target record |
+| [Arduino Due](targets/arduino-due) | imported | baseline PASS | see target record |
 | Android native | planned | — | — |
 | iPadOS native | planned | — | — |
 | Nintendo Switch 2 | planned | — | — |
@@ -26,3 +26,9 @@ Implementation, compile acceptance and physical acceptance are distinct. No auto
     sh targets/tab5/build.sh
 
 The shared build harness pins and verifies the upstream checkout; no paid services or API credentials are required by the harness. GitHub Actions uses standard public repository runners.
+
+## Qualification baseline
+
+[Run 49434642984](https://github.com/vincentteuben/raith-ports/actions/runs/49434642984) at `d73862f0a63bd5ac64a924190bd5676aa2806eff`: provenance and all five primary firmware compile jobs passed. Seventeen imported source blobs match RAITH 0fb6083 exactly. This is compilation evidence, not physical acceptance.
+
+The expanded qualification matrix also covers the SH1106, CrowPanel touch and I2C variants. Firmware artifacts are published for manual testing, never flashed automatically. New expanded matrix results are not part of the frozen baseline above.
