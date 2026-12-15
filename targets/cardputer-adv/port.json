@@ -1,0 +1,12 @@
+{
+  "environments": [
+    "cardputer_adv"
+  ],
+  "origin": "0fb60831df176d2e57f39c3e7c7279b5a497ba0c",
+  "files": {
+    "src/cardputer_adv.cpp": "f5bb6fa69ef796c7d982066b335f0cf39e74334a",
+    "src/cardputer_atum_unit.cpp": "2c8439cec2b10f86ccd17fbe48c030d565a63775",
+    "include/cardputer_crown_svg.h": "57fa5c88a5296b423f3421bbf4fc1fa3ed7a91c0",
+    "scripts/cardputer_raith.py": "514a2c65bd8e9c09e9b5dd85c71b673ae2a35dca"
+  }
+}
