@@ -32,3 +32,7 @@ The shared build harness pins and verifies the upstream checkout; no paid servic
 [Run 49434642984](https://github.com/vincentteuben/raith-ports/actions/runs/49434642984) at `d73862f0a63bd5ac64a924190bd5676aa2806eff`: provenance and all five primary firmware compile jobs passed. Seventeen imported source blobs match RAITH 0fb6083 exactly. This is compilation evidence, not physical acceptance.
 
 The expanded qualification matrix also covers the SH1106, CrowPanel touch and I2C variants. Firmware artifacts are published for manual testing, never flashed automatically. New expanded matrix results are not part of the frozen baseline above.
+
+The CrowPanel port also qualifies the original native framebuffer and GT911
+regressions using `python3 tools/build_port.py crowpanel --test`.
+The Cardputer integration image builder is validated alongside source overlays.

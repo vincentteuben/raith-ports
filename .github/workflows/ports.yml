@@ -55,3 +55,14 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+  crowpanel-host-tests:
+    needs: provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio
+      - run: python3 tools/build_port.py crowpanel --test

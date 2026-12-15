@@ -28,17 +28,26 @@ def validate():
             data = (folder / "overlay" / path).read_bytes()
             if git_blob(data) != digest and git_blob(data.replace(b"\r\n", b"\n")) != digest:
                 raise RuntimeError(f"{target}: source provenance mismatch: {path}")
-    print("RAITH-PORTS | overlay provenance PASS")
+    # Compatibility integration has its own source provenance (Demo, not RAITH).
+    integration = ROOT / "targets/cardputer-adv/integration"
+    record = json.loads((integration / "provenance.json").read_text())
+    data = (integration / "pocketos_image.py").read_bytes()
+    if git_blob(data) != record["blob"] and git_blob(data.replace(b"\r\n", b"\n")) != record["blob"]:
+        raise RuntimeError("Cardputer integration builder provenance mismatch")
+    print("RAITH-PORTS | overlay and integration provenance PASS")
 
 def run(*args, cwd=None):
     subprocess.check_call(args, cwd=cwd)
 
-def build(target, env):
+def build(target, env, test=False):
     validate()
     folder = ROOT / "targets" / target
     port = json.loads((folder / "port.json").read_text())
-    env = env or port["environments"][0]
-    if env not in port["environments"]:
+    allowed = port.get("test_environments", []) if test else port["environments"]
+    if not allowed:
+        raise ValueError(f"{target}: no matching test environment")
+    env = env or allowed[0]
+    if env not in allowed:
         raise ValueError(f"{target}: unsupported environment {env}")
     build_root = folder / ".build"
     build_root.mkdir(parents=True, exist_ok=True)
@@ -59,8 +68,11 @@ def build(target, env):
             raise RuntimeError("Unexpected missing upstream file: "+path)
         shutil.copyfile(src, dst)
     shutil.copyfile(ROOT / "platformio.ini", checkout / "platformio.ini")
-    run("pio", "run", "-e", env, cwd=checkout)
-    print(f"RAITH-PORTS | {target} / {env} compile PASS")
+    if test:
+        run("pio", "test", "-e", env, cwd=checkout)
+    else:
+        run("pio", "run", "-e", env, cwd=checkout)
+    print(f"RAITH-PORTS | {target} / {env} {'host tests' if test else 'compile'} PASS")
     print(f"Build directory: {checkout / '.pio' / 'build' / env}")
 
 def main():
@@ -68,13 +80,14 @@ def main():
     parser.add_argument("target", nargs="?", choices=MANIFEST["ports"])
     parser.add_argument("environment", nargs="?")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
     if args.verify:
         validate()
         return
     if not args.target:
         parser.error("target required")
-    build(args.target, args.environment)
+    build(args.target, args.environment, args.test)
 
 if __name__ == "__main__":
     main()

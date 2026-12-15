@@ -12,6 +12,10 @@
     "src/crowpanel_i2c.cpp": "83a76804c904e3d627ba5b3c7539d8a89e106da4",
     "include/crowpanel.h": "0560abf42775238f921af35810af8bbad1afaae1",
     "include/crowpanel_touch.h": "c0a00c1b89409cff41d86e52dd2ab166a4997681",
-    "scripts/crowpanel_raith.py": "cccffc41e0657ec8f75c730ca1c022101a559ee7"
-  }
+    "scripts/crowpanel_raith.py": "cccffc41e0657ec8f75c730ca1c022101a559ee7",
+    "test/test_native/main.cpp": "ba022f48fe0440c3e575d134264bc80f46f4cd34"
+  },
+  "test_environments": [
+    "test_native"
+  ]
 }
