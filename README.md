@@ -1,5 +1,24 @@
 # RAITH Ports
 
+## License — MIT
+
+RAITH Ports is free to use, modify, distribute and commercialize under the [MIT License](LICENSE), including in closed-source products. Retain the copyright and permission notices as required by MIT. Third-party components retain their own licenses.
+
+### A little request from the creator
+
+<img src="license/crown.svg" alt="Vincent Teuben's original crown" width="100">
+
+If RAITH Ports becomes part of your creation, I kindly ask you to display my original crown somewhere in your product, splash screen or About page, and credit me by name.
+
+This is a personal request, not a licensing requirement.
+
+Build whatever you dream of. Just leave a little sparkle.
+
+**Vincent Teuben**  
+vincentteuben@gmail.com
+
+Original artwork: [SVG](license/crown.svg) · [PNG](license/crown.png). See [attribution and project policy](license/ATTRIBUTION.md).
+
 Independent platform qualification for [RAITH](https://github.com/vincentteuben/raith), following [ATUM Ports](https://github.com/vincentteuben/atum-ports).
 
 ATUM and RAITH share reference targets: NULL, Ubuntu, Windows, iPad/WASM and LLM/WASM. Reference implementations and PocketOS-Contracts remain upstream. Embedded and challenging platform qualification belongs here. Ports pin upstream revisions; existing upstream build entry points remain available until consumers have migrated and replacement CI is green.
