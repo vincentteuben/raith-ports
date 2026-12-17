@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Wire.h>
 #include <SD_MMC.h>
 #include "waveshare_raith.h"
 
