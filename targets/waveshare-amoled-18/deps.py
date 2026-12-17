@@ -42,7 +42,7 @@ def build(env,source_dir=None):
     ld.write_text("ENTRY(kernel)\nSECTIONS { . = 0; .text : { *(.literal .literal.*) *(.text.kernel) *(.text .text.*) } }\n")
     subprocess.check_call([tool("g++"),"-std=c++11","-c","-O2","-ffreestanding","-fno-exceptions","-fno-rtti",
         "-fno-stack-protector","-fno-unwind-tables","-fno-asynchronous-unwind-tables","-fno-builtin",
-        "-fno-jump-tables","-mtext-section-literals","-I"+str(source_dir/"include"),"-I"+str(raith/"include"),str(raith/"kernel/flat.cpp"),"-o",str(obj)])
+        "-fno-jump-tables","-mtext-section-literals","-DRAITH_WAVESHARE_FUSED_DELTA=1","-I"+str(source_dir/"include"),"-I"+str(raith/"include"),str(raith/"kernel/flat.cpp"),"-o",str(obj)])
     relocs=subprocess.check_output([tool("objdump"),"-r","-j",".text.kernel",str(obj)],text=True)
     for line in relocs.splitlines():
         m=re.match(r"^\s*[0-9a-fA-F]+\s+(R_XTENSA_\S+)\s+(\S+)",line)

@@ -25,3 +25,13 @@ pixel conversion header with aligned 32-bit paired byte swaps, canonical
 byte fallback for unaligned buffers and odd tails. Host regression checks
 all RGB565 values, alignment, byte guards and exact in-place aliasing.
 The native BOOT v4 image and ATUM integrity/relocation checks remain intact.
+
+### Fused exact wire delta
+The board-specialized flat kernel compares converted RGB565 words directly
+against its previous wire buffer. It writes only changed pairs, and reports a
+conservative half-open logical damage rectangle via a private 28-byte metadata
+tail owned by Runtime. First frame and rotation force a complete conversion.
+The public RAITH kernel context and ATUM BOOT format do not change; the target
+macro is confined to the pinned flat kernel build. The host regression executes
+the real upstream kernel through the normal callbacks and checks every output
+pixel, unchanged frames, disjoint changes and both logical dimensions.

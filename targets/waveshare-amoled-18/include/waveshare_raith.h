@@ -1,9 +1,11 @@
 #pragma once
 #include <Arduino.h>
+#include <new>
 #include "waveshare_amoled_18.h"
 #include "Bootloader.h"
 #include "target/esp32s3/bootloader.h"
 #include "raith_kernel.h"
+#include "raith_wire_delta.h"
 #include "waveshare_raith_image.h"
 
 namespace waveshare18 {
@@ -21,8 +23,14 @@ public:
         if(artwork||wire)return artwork&&wire;
         constexpr auto caps=MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT;
         artwork=static_cast<uint16_t*>(heap_caps_calloc(pixels,2,caps));
-        wire=static_cast<uint8_t*>(heap_caps_malloc(bytes,caps));
+        wire=static_cast<uint8_t*>(heap_caps_malloc(bytes+sizeof(RaithPixels::WireDelta),caps));
+        if(wire)new(wire+bytes) RaithPixels::WireDelta{W,H,1,0,0,0,0};
         return artwork&&wire;
+    }
+    RaithPixels::WireDelta& delta(){return *RaithPixels::wire_delta(wire,pixels);}
+    void prepare_frame(int rotation,bool force_full){
+        auto& d=delta();
+        d.width=width(rotation);d.height=height(rotation);d.force_full=force_full?1u:0u;
     }
     bool boot(void* user,int32_t(*render)(void*,uint16_t*,uint32_t,uint32_t),
               int32_t(*present)(void*,const uint8_t*,uint32_t,uint32_t),int32_t& result){
