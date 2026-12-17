@@ -27,6 +27,7 @@ ATUM and RAITH share reference targets: NULL, Ubuntu, Windows, iPad/WASM and LLM
 | --- | --- | --- | --- |
 | [TAB5](targets/tab5) | imported | baseline PASS | see target record |
 | [Cardputer ADV](targets/cardputer-adv) | imported | baseline PASS | see target record |
+| [Waveshare AMOLED 1.8 V1](targets/waveshare-amoled-18) | new native port | candidate | pending |
 | [CrowPanel](targets/crowpanel) | imported | baseline PASS | see target record |
 | [ATmega328P](targets/atmega328p) | imported | baseline PASS | see target record |
 | [Arduino Due](targets/arduino-due) | imported | baseline PASS | see target record |

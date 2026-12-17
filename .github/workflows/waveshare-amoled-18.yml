@@ -1,0 +1,31 @@
+name: RAITH Waveshare AMOLED 1.8 V1
+on:
+  pull_request:
+    paths: ['targets/waveshare-amoled-18/**', '.github/workflows/waveshare-amoled-18.yml']
+  push:
+    branches: [main]
+    paths: ['targets/waveshare-amoled-18/**', '.github/workflows/waveshare-amoled-18.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: targets/waveshare-amoled-18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test/image.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio==6.1.18
+      - run: pio run -e waveshare_amoled_18
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raith-waveshare-amoled-18
+          include-hidden-files: true
+          path: targets/waveshare-amoled-18/.pio/build/waveshare_amoled_18/*.bin
+          if-no-files-found: error
