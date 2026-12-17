@@ -6,7 +6,7 @@ import subprocess
 import zlib
 
 ATUM_REV = "235cc76ee0e51faa3487a875a4f2c26d9e31c93a"
-ATUM_PORT_REV = "290ede19a32b84cf335c53df1e504ac562065896"
+ATUM_PORT_REV = "2946662a0c4648844be8a647955b2f30d0d3c258"
 RAITH_REV = "0fb60831df176d2e57f39c3e7c7279b5a497ba0c"
 def checkout(root,name,repo,rev):
     path=root/name
@@ -41,7 +41,7 @@ def build(env):
     ld.write_text("ENTRY(kernel)\nSECTIONS { . = 0; .text : { *(.literal .literal.*) *(.text.kernel) *(.text .text.*) } }\n")
     subprocess.check_call([tool("g++"),"-std=c++11","-c","-O2","-ffreestanding","-fno-exceptions","-fno-rtti",
         "-fno-stack-protector","-fno-unwind-tables","-fno-asynchronous-unwind-tables","-fno-builtin",
-        "-fno-jump-tables","-mtext-section-literals","-I"+str(raith/"include"),str(raith/"kernel/flat.cpp"),"-o",str(obj)])
+        "-fno-jump-tables","-mtext-section-literals","-I"+str(Path(__file__).resolve().parent/"include"),"-I"+str(raith/"include"),str(raith/"kernel/flat.cpp"),"-o",str(obj)])
     relocs=subprocess.check_output([tool("objdump"),"-r","-j",".text.kernel",str(obj)],text=True)
     for line in relocs.splitlines():
         m=re.match(r"^\s*[0-9a-fA-F]+\s+(R_XTENSA_\S+)\s+(\S+)",line)

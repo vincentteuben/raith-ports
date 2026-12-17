@@ -19,3 +19,9 @@ repeat on USB power and without serial monitor; power-cycle to exercise
 unchanged stored native image. No automatic formatting, no audio advertised.
 CI build != visible pixels or physical acceptance. This new target owns its
 own native build rather than modifying the imported legacy overlay matrix.
+
+Performance candidate: the same upstream flat kernel uses a target-local
+pixel conversion header with aligned 32-bit paired byte swaps, canonical
+byte fallback for unaligned buffers and odd tails. Host regression checks
+all RGB565 values, alignment, byte guards and exact in-place aliasing.
+The native BOOT v4 image and ATUM integrity/relocation checks remain intact.
