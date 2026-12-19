@@ -6,7 +6,7 @@ import subprocess
 import zlib
 
 ATUM_REV = "235cc76ee0e51faa3487a875a4f2c26d9e31c93a"
-ATUM_PORT_REV = "2946662a0c4648844be8a647955b2f30d0d3c258"
+ATUM_PORT_REV = "b2183366ef0281858ea4f9c1ed6cfac946da9abd"
 RAITH_REV = "0fb60831df176d2e57f39c3e7c7279b5a497ba0c"
 def checkout(root,name,repo,rev):
     path=root/name
